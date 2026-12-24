@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0b1f1b">
+    <meta name="theme-color" content="#0b1222">
+    <meta name="robots" content="noindex,nofollow">
     <title>@yield('title', 'لوحة التحكم') | منحة</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    @include('partials.fonts')
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ $assetVersion ?? '1' }}">
 </head>
 <body>
     <div class="admin-shell">
@@ -127,6 +127,6 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/admin.js') }}?v={{ filemtime(public_path('js/admin.js')) }}"></script>
+    <script src="{{ asset('js/admin.js') }}?v={{ $assetVersion ?? '1' }}" defer></script>
 </body>
 </html>

@@ -1,13 +1,20 @@
 <article class="card job-card">
     <a class="card-media" href="{{ route('jobs.show', $job) }}" aria-label="{{ $job->title }}">
-        <img class="card-cover" src="{{ $job->coverUrl() }}" alt="{{ $job->title }}" loading="lazy" data-img-fallback>
+        @include('partials.cover-image', [
+            'model' => $job,
+            'class' => 'card-cover',
+            'alt' => $job->title,
+            'sizes' => '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 380px',
+            'width' => 800,
+            'height' => 500,
+        ])
         <div class="card-badges">
             <span class="pill {{ $job->isOpen() ? 'pill-open-solid' : 'pill-closed-solid' }}">
                 {{ $job->isOpen() ? 'متاحة' : 'مغلقة' }}
             </span>
             <span class="pill pill-linkedin">لينكدإن</span>
         </div>
-        <span class="card-country">
+        <span class="card-location">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             {{ $job->location }}
         </span>
@@ -18,7 +25,7 @@
             <span class="pill pill-neutral">{{ $job->employmentLabel() }}</span>
             <span class="pill pill-neutral">{{ $job->workplaceLabel() }}</span>
             @if ($job->is_featured)
-                <span class="pill pill-gold">مميزة</span>
+                <span class="pill pill-coral">مميزة</span>
             @endif
         </div>
 
@@ -38,8 +45,10 @@
 
         <div class="card-footer">
             <a class="card-link" href="{{ route('jobs.show', $job) }}">
-                تفاصيل الوظيفة
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+                <span>تفاصيل الوظيفة</span>
+                <span class="card-link-arrow" aria-hidden="true">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+                </span>
             </a>
         </div>
     </div>

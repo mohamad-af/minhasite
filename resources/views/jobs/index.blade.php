@@ -1,6 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'وظائف لينكدإن')
+@php
+    $hasFilters = collect(request()->query())->except('page')->filter(fn ($value) => filled($value))->isNotEmpty();
+    $pageNumber = (int) request('page', 1);
+    $listTitle = 'وظائف لينكدإن'.($pageNumber > 1 ? ' - صفحة '.$pageNumber : '').' | منحة';
+@endphp
+
+@section('title', $listTitle)
+@section('meta_description', 'تصفح وظائف لينكدإن حسب الموقع ونظام العمل والخبرة، ثم قدّم مباشرة عبر رابط الوظيفة.')
+@section('robots', $hasFilters ? 'noindex,follow' : 'index,follow')
+@section('canonical', $hasFilters ? route('jobs.index') : request()->fullUrl())
 
 @section('content')
     @php
@@ -14,7 +23,7 @@
         ])->filter()->values();
     @endphp
 
-    <section class="page-hero">
+    <section class="page-hero jobs-hero">
         <div class="container">
             <nav class="breadcrumb" aria-label="مسار التنقل">
                 <a href="{{ route('home') }}">الرئيسية</a>
@@ -31,7 +40,7 @@
             <div class="results-count">
                 عرض <strong>{{ $jobs->count() }}</strong> من أصل <strong>{{ $jobs->total() }}</strong> وظيفة
             </div>
-            <button class="btn btn-ghost btn-small filter-toggle" type="button" data-filter-toggle aria-expanded="{{ $activeFilters->isNotEmpty() ? 'true' : 'false' }}">
+            <button class="btn btn-ghost btn-small filter-toggle" type="button" data-filter-toggle data-filter-open-label="تصفية الوظائف" data-filter-close-label="إخفاء التصفية" aria-expanded="{{ $activeFilters->isNotEmpty() ? 'true' : 'false' }}">
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
                 <span>{{ $activeFilters->isNotEmpty() ? 'إخفاء التصفية' : 'تصفية الوظائف' }}</span>
                 @if ($activeFilters->isNotEmpty())

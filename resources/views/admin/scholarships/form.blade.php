@@ -61,7 +61,7 @@
 
         <section class="panel">
             <h2 class="form-section-title">
-                <span class="section-icon gold">
+                <span class="section-icon coral">
                     <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                 </span>
                 تفاصيل الدراسة والتمويل
@@ -134,7 +134,7 @@
 
         <section class="panel">
             <h2 class="form-section-title">
-                <span class="section-icon gold">
+                <span class="section-icon coral">
                     <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                 </span>
                 التفاصيل والشروط والمزايا

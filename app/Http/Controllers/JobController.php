@@ -27,7 +27,7 @@ class JobController extends Controller
             ->when($request->filled('experience_level'), fn ($query) => $query->where('experience_level', $request->string('experience_level')))
             ->when($request->boolean('open_only'), fn ($query) => $query->open())
             ->latest()
-            ->paginate(9)
+            ->paginate(9, JobListing::CARD_COLUMNS)
             ->withQueryString();
 
         $locations = JobListing::query()
@@ -59,7 +59,7 @@ class JobController extends Controller
             })
             ->latest()
             ->take(3)
-            ->get();
+            ->get(JobListing::CARD_COLUMNS);
 
         return view('jobs.show', compact('job', 'related'));
     }

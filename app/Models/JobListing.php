@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasCoverImage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -27,6 +28,26 @@ use Illuminate\Support\Str;
 ])]
 class JobListing extends Model
 {
+    use HasCoverImage;
+
+    public const CARD_COLUMNS = [
+        'id',
+        'slug',
+        'title',
+        'excerpt',
+        'description',
+        'company',
+        'location',
+        'workplace_type',
+        'employment_type',
+        'experience_level',
+        'salary',
+        'deadline',
+        'image_url',
+        'is_featured',
+        'is_published',
+    ];
+
     public const WORKPLACE_TYPES = [
         'remote' => 'عن بُعد',
         'hybrid' => 'هجين',
@@ -108,13 +129,26 @@ class JobListing extends Model
         return $this->deadline === null || $this->deadline->endOfDay()->gte(now());
     }
 
-    public function coverUrl(): string
+    protected function defaultCoverUrl(): string
     {
-        if (filled($this->image_url)) {
-            return $this->image_url;
-        }
-
         return 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80';
+    }
+
+    public function seoDescription(): string
+    {
+        $text = $this->excerpt ?: strip_tags((string) $this->description);
+
+        return Str::limit(trim(preg_replace('/\s+/', ' ', $text) ?: $this->title), 155);
+    }
+
+    public function schemaEmploymentType(): string
+    {
+        return match ($this->employment_type) {
+            'part_time' => 'PART_TIME',
+            'internship' => 'INTERN',
+            'contract' => 'CONTRACTOR',
+            default => 'FULL_TIME',
+        };
     }
 
     public static function uniqueSlug(string $title, ?int $ignoreId = null): string

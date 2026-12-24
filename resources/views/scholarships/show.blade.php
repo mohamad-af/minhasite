@@ -1,6 +1,49 @@
 @extends('layouts.app')
 
-@section('title', $scholarship->title)
+@section('title', $scholarship->title.' | منحة')
+@section('meta_description', $scholarship->seoDescription())
+@section('canonical', route('scholarships.show', $scholarship))
+@section('og_image', $scholarship->coverUrl(1200))
+@section('og_type', 'article')
+
+@php
+    $scholarshipSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'EducationalOccupationalProgram',
+                'name' => $scholarship->title,
+                'description' => $scholarship->seoDescription(),
+                'url' => route('scholarships.show', $scholarship),
+                'provider' => [
+                    '@type' => 'Organization',
+                    'name' => $scholarship->organization,
+                ],
+                'occupationalCategory' => $scholarship->degreeLabel(),
+                'offers' => [
+                    '@type' => 'Offer',
+                    'category' => $scholarship->fundingLabel(),
+                    'url' => $scholarship->registration_url,
+                    'availability' => $scholarship->isOpen() ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'الرئيسية', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'كل المنح', 'item' => route('scholarships.index')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $scholarship->title, 'item' => route('scholarships.show', $scholarship)],
+                ],
+            ],
+        ],
+    ];
+@endphp
+
+@push('schema')
+<script type="application/ld+json">
+{!! json_encode($scholarshipSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+</script>
+@endpush
 
 @section('content')
     <section class="container page page-detail">
@@ -14,13 +57,22 @@
 
         <div class="detail-hero">
             <div class="detail-cover-wrap">
-                <img class="detail-cover" src="{{ $scholarship->coverUrl() }}" alt="{{ $scholarship->title }}" data-img-fallback>
+                @include('partials.cover-image', [
+                    'model' => $scholarship,
+                    'class' => 'detail-cover',
+                    'alt' => $scholarship->title,
+                    'sizes' => '(max-width: 900px) 100vw, 560px',
+                    'width' => 1200,
+                    'height' => 750,
+                    'loading' => 'eager',
+                    'priority' => true,
+                ])
                 <div class="detail-cover-badges">
                     <span class="pill {{ $scholarship->isOpen() ? 'pill-open-solid' : 'pill-closed-solid' }}">
                         {{ $scholarship->isOpen() ? 'التقديم مفتوح' : 'التقديم مغلق' }}
                     </span>
                     @if ($scholarship->is_featured)
-                        <span class="pill pill-gold">منحة مميزة</span>
+                        <span class="pill pill-coral">منحة مميزة</span>
                     @endif
                 </div>
             </div>
@@ -29,7 +81,7 @@
                 <div class="card-meta-row">
                     <a class="pill pill-neutral" href="{{ route('scholarships.index', ['country' => $scholarship->country]) }}">{{ $scholarship->country }}</a>
                     <a class="pill pill-neutral" href="{{ route('scholarships.index', ['degree_level' => $scholarship->degree_level]) }}">{{ $scholarship->degreeLabel() }}</a>
-                    <span class="pill pill-gold">{{ $scholarship->fundingLabel() }}</span>
+                    <span class="pill pill-indigo">{{ $scholarship->fundingLabel() }}</span>
                 </div>
 
                 <h1>{{ $scholarship->title }}</h1>
@@ -83,7 +135,7 @@
                     </div>
                 </div>
 
-                <a class="btn btn-gold btn-block" href="{{ $scholarship->registration_url }}" target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-primary btn-block" href="{{ $scholarship->registration_url }}" target="_blank" rel="noopener noreferrer">
                     <span>{{ $scholarship->isOpen() ? 'الانتقال إلى رابط التسجيل الرسمي' : 'عرض الصفحة الرسمية للمنحة' }}</span>
                     <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
                 </a>
@@ -104,7 +156,7 @@
 
                 <article class="detail-card">
                     <h2 class="section-card-title">
-                        <span class="title-icon gold">
+                        <span class="title-icon coral">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                         </span>
                         شروط التقديم
@@ -122,7 +174,7 @@
                 @if (count($scholarship->benefitsList()))
                     <article class="detail-card">
                         <h2 class="section-card-title">
-                            <span class="title-icon">
+                            <span class="title-icon ok">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                             </span>
                             المزايا والتغطية المالية

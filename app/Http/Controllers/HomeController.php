@@ -4,64 +4,105 @@ namespace App\Http\Controllers;
 
 use App\Models\JobListing;
 use App\Models\Scholarship;
+use App\Support\SiteCache;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
     public function index(): View
     {
-        $featured = Scholarship::query()
-            ->published()
-            ->featured()
-            ->open()
-            ->latest()
-            ->take(6)
-            ->get();
+        $payload = Cache::remember(SiteCache::HOME, now()->addMinutes(10), function () {
+            $featuredIds = Scholarship::query()
+                ->published()
+                ->featured()
+                ->open()
+                ->latest()
+                ->take(6)
+                ->pluck('id')
+                ->all();
 
-        $featuredIds = $featured->pluck('id');
+            $latestIds = Scholarship::query()
+                ->published()
+                ->open()
+                ->when($featuredIds !== [], fn ($query) => $query->whereNotIn('id', $featuredIds))
+                ->latest()
+                ->take(6)
+                ->pluck('id')
+                ->all();
 
-        $latest = Scholarship::query()
-            ->published()
-            ->open()
-            ->when($featuredIds->isNotEmpty(), function ($query) use ($featuredIds) {
-                $othersExist = Scholarship::query()
+            $featuredJobIds = JobListing::query()
+                ->published()
+                ->featured()
+                ->open()
+                ->latest()
+                ->take(4)
+                ->pluck('id')
+                ->all();
+
+            $today = now()->toDateString();
+
+            $scholarshipStats = Scholarship::query()
+                ->published()
+                ->selectRaw('count(*) as total')
+                ->selectRaw('sum(case when deadline is null or deadline >= ? then 1 else 0 end) as open_count', [$today])
+                ->selectRaw('count(distinct country) as countries')
+                ->selectRaw("sum(case when funding_type = 'full' then 1 else 0 end) as full_count")
+                ->first();
+
+            return [
+                'featured_ids' => $featuredIds,
+                'latest_ids' => $latestIds,
+                'featured_job_ids' => $featuredJobIds,
+                'stats' => [
+                    'total' => (int) ($scholarshipStats->total ?? 0),
+                    'open' => (int) ($scholarshipStats->open_count ?? 0),
+                    'countries' => (int) ($scholarshipStats->countries ?? 0),
+                    'full' => (int) ($scholarshipStats->full_count ?? 0),
+                    'jobs' => JobListing::query()->published()->open()->count(),
+                ],
+                'countries' => Scholarship::query()
                     ->published()
-                    ->open()
-                    ->whereNotIn('id', $featuredIds)
-                    ->exists();
+                    ->selectRaw('country, count(*) as total')
+                    ->groupBy('country')
+                    ->orderByDesc('total')
+                    ->orderBy('country')
+                    ->get()
+                    ->map(fn ($row) => [
+                        'country' => $row->country,
+                        'total' => (int) $row->total,
+                    ])
+                    ->all(),
+            ];
+        });
 
-                if ($othersExist) {
-                    $query->whereNotIn('id', $featuredIds);
-                }
-            })
-            ->latest()
-            ->take(6)
-            ->get();
+        return view('home', [
+            'featured' => $this->loadByIds(Scholarship::class, $payload['featured_ids'], Scholarship::CARD_COLUMNS),
+            'latest' => $this->loadByIds(Scholarship::class, $payload['latest_ids'], Scholarship::CARD_COLUMNS),
+            'featuredJobs' => $this->loadByIds(JobListing::class, $payload['featured_job_ids'], JobListing::CARD_COLUMNS),
+            'stats' => $payload['stats'],
+            'countries' => collect($payload['countries'])->map(fn (array $row) => (object) $row),
+        ]);
+    }
 
-        $featuredJobs = JobListing::query()
-            ->published()
-            ->featured()
-            ->open()
-            ->latest()
-            ->take(4)
-            ->get();
+    /**
+     * @param  class-string<Model>  $model
+     * @param  list<int>  $ids
+     * @param  list<string>  $columns
+     */
+    private function loadByIds(string $model, array $ids, array $columns): Collection
+    {
+        if ($ids === []) {
+            return collect();
+        }
 
-        $stats = [
-            'total' => Scholarship::query()->published()->count(),
-            'open' => Scholarship::query()->published()->open()->count(),
-            'countries' => Scholarship::query()->published()->distinct('country')->count('country'),
-            'full' => Scholarship::query()->published()->where('funding_type', 'full')->count(),
-            'jobs' => JobListing::query()->published()->open()->count(),
-        ];
+        $items = $model::query()->whereIn('id', $ids)->get($columns)->keyBy('id');
 
-        $countries = Scholarship::query()
-            ->published()
-            ->selectRaw('country, count(*) as total')
-            ->groupBy('country')
-            ->orderByDesc('total')
-            ->orderBy('country')
-            ->get();
-
-        return view('home', compact('featured', 'latest', 'featuredJobs', 'stats', 'countries'));
+        return collect($ids)
+            ->map(fn ($id) => $items->get($id))
+            ->filter()
+            ->values();
     }
 }

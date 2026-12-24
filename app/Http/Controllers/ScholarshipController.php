@@ -26,7 +26,7 @@ class ScholarshipController extends Controller
             ->when($request->filled('funding_type'), fn ($query) => $query->where('funding_type', $request->string('funding_type')))
             ->when($request->boolean('open_only'), fn ($query) => $query->open())
             ->latest()
-            ->paginate(9)
+            ->paginate(9, Scholarship::CARD_COLUMNS)
             ->withQueryString();
 
         $countries = Scholarship::query()
@@ -57,7 +57,7 @@ class ScholarshipController extends Controller
             })
             ->latest()
             ->take(3)
-            ->get();
+            ->get(Scholarship::CARD_COLUMNS);
 
         return view('scholarships.show', compact('scholarship', 'related'));
     }

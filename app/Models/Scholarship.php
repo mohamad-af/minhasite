@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasCoverImage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -30,6 +31,23 @@ class Scholarship extends Model
 {
     /** @use HasFactory<\Database\Factories\ScholarshipFactory> */
     use HasFactory;
+    use HasCoverImage;
+
+    public const CARD_COLUMNS = [
+        'id',
+        'slug',
+        'title',
+        'excerpt',
+        'description',
+        'country',
+        'organization',
+        'degree_level',
+        'funding_type',
+        'deadline',
+        'image_url',
+        'is_featured',
+        'is_published',
+    ];
 
     public const DEGREE_LEVELS = [
         'bachelor' => 'بكالوريوس',
@@ -138,13 +156,16 @@ class Scholarship extends Model
         return 'متبقي '.$days.' يوماً';
     }
 
-    public function coverUrl(): string
+    protected function defaultCoverUrl(): string
     {
-        if (filled($this->image_url)) {
-            return $this->image_url;
-        }
+        return 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1400&q=80';
+    }
 
-        return 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80';
+    public function seoDescription(): string
+    {
+        $text = $this->excerpt ?: strip_tags((string) $this->description);
+
+        return \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', $text) ?: $this->title), 155);
     }
 
     public static function uniqueSlug(string $title, ?int $ignoreId = null): string

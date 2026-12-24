@@ -77,7 +77,7 @@
                                         {{ $scholarship->is_published ? 'منشورة' : 'مسودة' }}
                                     </span>
                                     @if ($scholarship->is_featured)
-                                        <span class="badge badge-gold">مميزة</span>
+                                        <span class="badge badge-coral">مميزة</span>
                                     @endif
                                 </div>
                             </td>

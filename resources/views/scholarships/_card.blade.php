@@ -1,13 +1,20 @@
 <article class="card">
     <a class="card-media" href="{{ route('scholarships.show', $scholarship) }}" aria-label="{{ $scholarship->title }}">
-        <img class="card-cover" src="{{ $scholarship->coverUrl() }}" alt="{{ $scholarship->title }}" loading="lazy" data-img-fallback>
+        @include('partials.cover-image', [
+            'model' => $scholarship,
+            'class' => 'card-cover',
+            'alt' => $scholarship->title,
+            'sizes' => '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 380px',
+            'width' => 800,
+            'height' => 500,
+        ])
         <div class="card-badges">
             <span class="pill {{ $scholarship->isOpen() ? 'pill-open-solid' : 'pill-closed-solid' }}">
                 {{ $scholarship->isOpen() ? 'مفتوحة' : 'مغلقة' }}
             </span>
             <span class="pill pill-glass">{{ $scholarship->fundingLabel() }}</span>
         </div>
-        <span class="card-country">
+        <span class="card-location">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             {{ $scholarship->country }}
         </span>
@@ -17,7 +24,7 @@
         <div class="card-meta-row">
             <span class="pill pill-neutral">{{ $scholarship->degreeLabel() }}</span>
             @if ($scholarship->is_featured)
-                <span class="pill pill-gold">مميزة</span>
+                <span class="pill pill-coral">مميزة</span>
             @endif
         </div>
 
@@ -44,8 +51,10 @@
 
         <div class="card-footer">
             <a class="card-link" href="{{ route('scholarships.show', $scholarship) }}">
-                التفاصيل وشروط التقديم
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+                <span>التفاصيل وشروط التقديم</span>
+                <span class="card-link-arrow" aria-hidden="true">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+                </span>
             </a>
         </div>
     </div>

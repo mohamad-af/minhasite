@@ -1,6 +1,66 @@
 @extends('layouts.app')
 
-@section('title', $job->title)
+@section('title', $job->title.' | وظائف لينكدإن | منحة')
+@section('meta_description', $job->seoDescription())
+@section('canonical', route('jobs.show', $job))
+@section('og_image', $job->coverUrl(1200))
+@section('og_type', 'article')
+
+@php
+    $jobSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'JobPosting',
+        'title' => $job->title,
+        'description' => $job->description,
+        'datePosted' => optional($job->created_at)->toDateString(),
+        'employmentType' => $job->schemaEmploymentType(),
+        'hiringOrganization' => [
+            '@type' => 'Organization',
+            'name' => $job->company,
+        ],
+        'jobLocation' => [
+            '@type' => 'Place',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => $job->location,
+            ],
+        ],
+        'directApply' => false,
+        'url' => route('jobs.show', $job),
+        'identifier' => [
+            '@type' => 'PropertyValue',
+            'name' => 'منحة',
+            'value' => $job->slug,
+        ],
+    ];
+
+    if ($job->deadline) {
+        $jobSchema['validThrough'] = $job->deadline->endOfDay()->toAtomString();
+    }
+
+    if ($job->workplace_type === 'remote') {
+        $jobSchema['jobLocationType'] = 'TELECOMMUTE';
+    }
+
+    $jobBreadcrumbSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'الرئيسية', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'وظائف لينكدإن', 'item' => route('jobs.index')],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $job->title, 'item' => route('jobs.show', $job)],
+        ],
+    ];
+@endphp
+
+@push('schema')
+<script type="application/ld+json">
+{!! json_encode($jobSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+</script>
+<script type="application/ld+json">
+{!! json_encode($jobBreadcrumbSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+</script>
+@endpush
 
 @section('content')
     <section class="container page page-detail">
@@ -14,7 +74,16 @@
 
         <div class="detail-hero">
             <div class="detail-cover-wrap">
-                <img class="detail-cover" src="{{ $job->coverUrl() }}" alt="{{ $job->title }}" data-img-fallback>
+                @include('partials.cover-image', [
+                    'model' => $job,
+                    'class' => 'detail-cover',
+                    'alt' => $job->title,
+                    'sizes' => '(max-width: 900px) 100vw, 560px',
+                    'width' => 1200,
+                    'height' => 750,
+                    'loading' => 'eager',
+                    'priority' => true,
+                ])
                 <div class="detail-cover-badges">
                     <span class="pill {{ $job->isOpen() ? 'pill-open-solid' : 'pill-closed-solid' }}">
                         {{ $job->isOpen() ? 'التقديم متاح' : 'التقديم مغلق' }}
@@ -27,7 +96,7 @@
                 <div class="card-meta-row">
                     <a class="pill pill-neutral" href="{{ route('jobs.index', ['location' => $job->location]) }}">{{ $job->location }}</a>
                     <span class="pill pill-neutral">{{ $job->workplaceLabel() }}</span>
-                    <span class="pill pill-gold">{{ $job->employmentLabel() }}</span>
+                    <span class="pill pill-indigo">{{ $job->employmentLabel() }}</span>
                 </div>
 
                 <h1>{{ $job->title }}</h1>
@@ -96,7 +165,7 @@
 
                 <article class="detail-card">
                     <h2 class="section-card-title">
-                        <span class="title-icon gold">
+                        <span class="title-icon coral">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                         </span>
                         المتطلبات

@@ -1,6 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'كل المنح الدراسية')
+@php
+    $hasFilters = collect(request()->query())->except('page')->filter(fn ($value) => filled($value))->isNotEmpty();
+    $pageNumber = (int) request('page', 1);
+    $listTitle = 'كل المنح الدراسية'.($pageNumber > 1 ? ' - صفحة '.$pageNumber : '').' | منحة';
+@endphp
+
+@section('title', $listTitle)
+@section('meta_description', 'تصفح المنح الدراسية حسب الدولة والمرحلة الدراسية ونوع التمويل، مع الشروط ورابط التسجيل الرسمي.')
+@section('robots', $hasFilters ? 'noindex,follow' : 'index,follow')
+@section('canonical', $hasFilters ? route('scholarships.index') : request()->fullUrl())
 
 @section('content')
     @php
@@ -30,7 +39,7 @@
             <div class="results-count">
                 عرض <strong>{{ $scholarships->count() }}</strong> من أصل <strong>{{ $scholarships->total() }}</strong> منحة
             </div>
-            <button class="btn btn-ghost btn-small filter-toggle" type="button" data-filter-toggle aria-expanded="{{ $activeFilters->isNotEmpty() ? 'true' : 'false' }}">
+            <button class="btn btn-ghost btn-small filter-toggle" type="button" data-filter-toggle data-filter-open-label="تصفية المنح" data-filter-close-label="إخفاء التصفية" aria-expanded="{{ $activeFilters->isNotEmpty() ? 'true' : 'false' }}">
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
                 <span>{{ $activeFilters->isNotEmpty() ? 'إخفاء التصفية' : 'تصفية المنح' }}</span>
                 @if ($activeFilters->isNotEmpty())

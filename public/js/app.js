@@ -1,10 +1,44 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const header = document.querySelector('[data-site-header]');
     const navToggle = document.querySelector('[data-nav-toggle]');
     const nav = document.querySelector('[data-nav]');
     const filterToggle = document.querySelector('[data-filter-toggle]');
     const filters = document.querySelector('[data-filters]');
     const toast = document.getElementById('toast');
     let toastTimer = null;
+
+    if (header) {
+        const syncHeader = () => {
+            header.classList.toggle('scrolled', window.scrollY > 8);
+        };
+        syncHeader();
+        window.addEventListener('scroll', syncHeader, { passive: true });
+    }
+
+    // Hero search switcher (Scholarships / LinkedIn Jobs)
+    const searchTabs = document.querySelectorAll('[data-search-mode]');
+    const heroForm = document.querySelector('[data-hero-search-form]');
+    const heroInput = document.querySelector('[data-hero-search-input]');
+    const heroBtnLabel = document.querySelector('[data-hero-search-btn] span');
+
+    if (searchTabs.length && heroForm && heroInput) {
+        searchTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                searchTabs.forEach((item) => {
+                    const active = item === tab;
+                    item.classList.toggle('active', active);
+                    item.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                const action = tab.getAttribute('data-action');
+                const placeholder = tab.getAttribute('data-placeholder');
+                const btnText = tab.getAttribute('data-btn');
+                if (action) heroForm.setAttribute('action', action);
+                if (placeholder) heroInput.setAttribute('placeholder', placeholder);
+                if (btnText && heroBtnLabel) heroBtnLabel.textContent = btnText;
+                heroInput.focus();
+            });
+        });
+    }
 
     const showToast = (message) => {
         if (!toast) return;
@@ -33,7 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
         filterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         const label = filterToggle.querySelector('span');
         if (label) {
-            label.textContent = open ? 'إخفاء التصفية' : 'تصفية المنح';
+            const openLabel = filterToggle.getAttribute('data-filter-open-label') || 'تصفية النتائج';
+            const closeLabel = filterToggle.getAttribute('data-filter-close-label') || 'إخفاء التصفية';
+            label.textContent = open ? closeLabel : openLabel;
         }
     });
 
@@ -77,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     document.execCommand('copy');
                     helper.remove();
                 }
-                showToast('تم نسخ رابط المنحة بنجاح');
+                showToast('تم نسخ الرابط بنجاح');
             } catch {
                 showToast('تعذّر نسخ الرابط، انسخه من شريط العنوان');
             }
