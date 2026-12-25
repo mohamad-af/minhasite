@@ -112,5 +112,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="{{ asset('js/app.js') }}?v={{ $assetVersion }}" defer></script>
+    @include('partials.ads')
 </body>
 </html>
