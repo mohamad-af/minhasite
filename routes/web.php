@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\ContactLinkController as AdminContactLinkController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\JobController as AdminJobController;
 use App\Http\Controllers\Admin\PackageController as AdminPackageController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\Admin\ScholarshipApplicationController as AdminScholars
 use App\Http\Controllers\Admin\ScholarshipController as AdminScholarshipController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\ScholarshipApplicationController;
 use App\Http\Controllers\ScholarshipController;
 use App\Http\Controllers\SitemapController;
@@ -36,6 +38,8 @@ Route::post('/scholarships/{scholarship}/apply', [ScholarshipApplicationControll
     ->name('scholarships.apply.store');
 Route::get('/scholarships/{scholarship}', [ScholarshipController::class, 'show'])->name('scholarships.show');
 Route::get('/apply/thanks', [ScholarshipApplicationController::class, 'thanks'])->name('applications.thanks');
+Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
 Route::get('/jobs/{job}', [JobController::class, 'show'])->name('jobs.show');
 
@@ -54,5 +58,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('applications', AdminScholarshipApplicationController::class)->only(['index', 'show', 'update']);
         Route::get('packages', [AdminPackageController::class, 'index'])->name('packages.index');
         Route::put('packages', [AdminPackageController::class, 'update'])->name('packages.update');
+        Route::get('contact', [AdminContactLinkController::class, 'edit'])->name('contact.edit');
+        Route::put('contact', [AdminContactLinkController::class, 'update'])->name('contact.update');
     });
 });

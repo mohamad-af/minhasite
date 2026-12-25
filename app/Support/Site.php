@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Enums\ApplicationPackage;
 use App\Enums\ContactMethod;
+use App\Models\ContactLink;
 use App\Models\Package;
 use App\Models\Scholarship;
 use Illuminate\Support\Facades\Schema;
@@ -27,9 +28,52 @@ class Site
 
     public static function whatsappNumber(): ?string
     {
-        $digits = preg_replace('/\D+/', '', (string) config('site.whatsapp')) ?: '';
+        return self::storedWhatsappNumber() ?? self::configuredWhatsappNumber();
+    }
 
-        return $digits !== '' ? $digits : null;
+    public static function storedWhatsappNumber(): ?string
+    {
+        if (! Schema::hasTable('contact_links')) {
+            return null;
+        }
+
+        $url = ContactLink::whatsapp()?->url;
+
+        return self::digits($url);
+    }
+
+    public static function contactWhatsappUrl(): ?string
+    {
+        $number = self::whatsappNumber();
+
+        return $number === null ? null : 'https://wa.me/'.$number;
+    }
+
+    public static function normalizeWhatsappUrl(?string $value): ?string
+    {
+        $value = trim((string) $value);
+
+        if ($value === '') {
+            return null;
+        }
+
+        if (preg_match('#^https://(wa\.me|api\.whatsapp\.com)/#i', $value) === 1) {
+            $digits = self::digits($value);
+
+            return $digits === null ? null : 'https://wa.me/'.$digits;
+        }
+
+        if (preg_match('/[a-z]/i', $value) === 1) {
+            return null;
+        }
+
+        $digits = self::digits($value);
+
+        if ($digits === null || strlen($digits) < 8 || strlen($digits) > 15) {
+            return null;
+        }
+
+        return 'https://wa.me/'.$digits;
     }
 
     public static function whatsappUrl(string $message): ?string
@@ -41,6 +85,18 @@ class Site
         }
 
         return 'https://wa.me/'.$number.'?text='.rawurlencode($message);
+    }
+
+    private static function configuredWhatsappNumber(): ?string
+    {
+        return self::digits(config('site.whatsapp'));
+    }
+
+    private static function digits(mixed $value): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $value) ?: '';
+
+        return $digits !== '' ? $digits : null;
     }
 
     /**

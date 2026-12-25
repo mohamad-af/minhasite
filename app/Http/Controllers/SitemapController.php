@@ -17,6 +17,8 @@ class SitemapController extends Controller
                 ['loc' => route('home'), 'changefreq' => 'daily', 'priority' => '1.0'],
                 ['loc' => route('scholarships.index'), 'changefreq' => 'daily', 'priority' => '0.9'],
                 ['loc' => route('jobs.index'), 'changefreq' => 'daily', 'priority' => '0.9'],
+                ['loc' => route('about'), 'changefreq' => 'monthly', 'priority' => '0.5'],
+                ['loc' => route('contact'), 'changefreq' => 'monthly', 'priority' => '0.5'],
             ];
 
             foreach (Scholarship::query()->published()->latest('updated_at')->get(['slug', 'updated_at']) as $scholarship) {

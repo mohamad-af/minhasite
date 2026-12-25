@@ -88,6 +88,45 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Repeatable contact group rows
+    document.querySelectorAll('[data-link-list]').forEach((list) => {
+        const rows = list.querySelector('[data-link-rows]');
+        const template = list.querySelector('[data-link-template]');
+        const addButton = list.querySelector('[data-add-link]');
+
+        addButton?.addEventListener('click', () => {
+            if (!rows || !template) {
+                return;
+            }
+
+            const html = template.innerHTML.replaceAll('__INDEX__', String(Date.now()));
+            rows.insertAdjacentHTML('beforeend', html);
+        });
+
+        list.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-remove-link]');
+            if (!button || !rows) {
+                return;
+            }
+
+            const row = button.closest('[data-link-row]');
+            const remaining = rows.querySelectorAll('[data-link-row]');
+
+            if (!row) {
+                return;
+            }
+
+            if (remaining.length === 1) {
+                row.querySelectorAll('input').forEach((input) => {
+                    input.value = '';
+                });
+                return;
+            }
+
+            row.remove();
+        });
+    });
+
     // Featured package radio selector highlight
     const featuredOptions = document.querySelectorAll('.featured-option');
     if (featuredOptions.length) {

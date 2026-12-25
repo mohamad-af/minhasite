@@ -60,6 +60,8 @@
                 <a href="{{ route('scholarships.index') }}" class="{{ request()->routeIs('scholarships.*') && ! request('funding_type') ? 'active' : '' }}">المنح الدراسية</a>
                 <a href="{{ route('jobs.index') }}" class="{{ request()->routeIs('jobs.*') ? 'active' : '' }}">وظائف لينكدإن</a>
                 <a href="{{ route('scholarships.index', ['funding_type' => 'full']) }}" class="{{ request('funding_type') === 'full' ? 'active' : '' }}">ممولة بالكامل</a>
+                <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">من نحن</a>
+                <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">تواصل معنا</a>
                 <a class="btn nav-cta" href="{{ route('scholarships.index', ['open_only' => 1]) }}">
                     <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                     قدّم عبرنا
@@ -99,6 +101,8 @@
                         <a href="{{ route('scholarships.index') }}">كل المنح الدراسية</a>
                         <a href="{{ route('jobs.index') }}">وظائف لينكدإن</a>
                         <a href="{{ route('scholarships.index', ['open_only' => 1]) }}">المنح المفتوحة حالياً</a>
+                        <a href="{{ route('about') }}">من نحن</a>
+                        <a href="{{ route('contact') }}">تواصل معنا</a>
                     </div>
                 </div>
             </div>

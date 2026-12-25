@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\ContactLink;
 use App\Models\JobListing;
 use App\Models\Package;
 use App\Models\Scholarship;
@@ -55,5 +56,7 @@ class AppServiceProvider extends ServiceProvider
         JobListing::deleted($flush);
         Package::saved($flush);
         Package::deleted($flush);
+        ContactLink::saved($flush);
+        ContactLink::deleted($flush);
     }
 }

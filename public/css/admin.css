@@ -801,6 +801,20 @@ th {
 .toggle-card strong { display: block; font-size: 0.93rem; color: var(--ink); }
 .toggle-card span { display: block; font-size: 0.82rem; color: var(--muted); }
 
+.link-rows { display: grid; gap: 12px; margin-bottom: 14px; }
+
+.link-row {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.link-row > * { min-width: 0; }
+.link-row .btn { justify-self: start; min-height: 42px; }
+
 .form-submit-bar {
     display: flex;
     flex-wrap: wrap;
@@ -988,6 +1002,7 @@ th {
     .toolbar-btns .btn { flex: 0 0 auto; }
     .form-grid { grid-template-columns: 1fr 1fr; }
     .field.full { grid-column: 1 / -1; }
+    .link-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: end; }
     .toggle-cards { grid-template-columns: 1fr 1fr; }
     .featured-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .form-submit-bar { padding: 14px 20px; }
