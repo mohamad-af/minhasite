@@ -4,10 +4,10 @@
         '@graph' => [
             [
                 '@type' => 'WebSite',
-                'name' => 'منحة',
+                'name' => $siteName,
                 'url' => route('home'),
                 'inLanguage' => 'ar',
-                'description' => 'منصة عربية للمنح الدراسية ووظائف لينكدإن مع الشروط وروابط التقديم الرسمية.',
+                'description' => 'منصة عربية للمنح الدراسية ووظائف لينكدإن مع باقات تجهيز الملف والتقديم عبر فريق '.$siteName.'.',
                 'potentialAction' => [
                     '@type' => 'SearchAction',
                     'target' => route('scholarships.index').'?q={search_term_string}',
@@ -16,7 +16,8 @@
             ],
             [
                 '@type' => 'Organization',
-                'name' => 'منحة',
+                'name' => $siteName,
+                'alternateName' => $siteNameAr,
                 'url' => route('home'),
                 'logo' => asset('favicon.svg'),
             ],

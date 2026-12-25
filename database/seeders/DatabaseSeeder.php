@@ -12,13 +12,14 @@ class DatabaseSeeder extends Seeder
         User::query()->updateOrCreate(
             ['email' => 'admin@minha.test'],
             [
-                'name' => 'مدير منحة',
+                'name' => 'مدير minhaty',
                 'password' => 'password',
                 'is_admin' => true,
                 'email_verified_at' => now(),
             ]
         );
 
+        $this->call(PackageSeeder::class);
         $this->call(ScholarshipSeeder::class);
         $this->call(JobSeeder::class);
     }

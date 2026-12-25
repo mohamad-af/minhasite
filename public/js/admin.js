@@ -88,6 +88,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Featured package radio selector highlight
+    const featuredOptions = document.querySelectorAll('.featured-option');
+    if (featuredOptions.length) {
+        const syncFeatured = () => {
+            featuredOptions.forEach((option) => {
+                const input = option.querySelector('input[type="radio"]');
+                option.classList.toggle('is-selected', Boolean(input?.checked));
+            });
+        };
+        featuredOptions.forEach((option) => {
+            option.addEventListener('change', syncFeatured);
+        });
+        syncFeatured();
+    }
+
     // Delete confirmation modal
     const modal = document.getElementById('deleteModal');
     const modalMsg = document.getElementById('deleteModalMessage');

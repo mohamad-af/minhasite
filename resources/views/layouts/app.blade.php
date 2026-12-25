@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
     @php
-        $pageTitle = trim($__env->yieldContent('title', 'منحة | منح دراسية ووظائف لينكدإن'));
-        $pageDescription = trim($__env->yieldContent('meta_description', 'منصة منحة العربية لاستكشاف المنح الدراسية ووظائف لينكدإن مع الشروط وروابط التقديم الرسمية.'));
+        $pageTitle = trim($__env->yieldContent('title', $siteName.' | منح دراسية ووظائف لينكدإن'));
+        $pageDescription = trim($__env->yieldContent('meta_description', 'منصة '.$siteName.' العربية لاستكشاف المنح الدراسية ووظائف لينكدإن مع باقات تجهيز الملف والتقديم عبر فريقنا.'));
         $pageCanonical = trim($__env->yieldContent('canonical', url()->current()));
         $pageRobots = trim($__env->yieldContent('robots', 'index,follow'));
         $pageImage = trim($__env->yieldContent('og_image', asset('images/og.jpg')));
@@ -15,7 +15,7 @@
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="{{ $pageDescription }}">
     <meta name="robots" content="{{ $pageRobots }}">
-    <meta name="author" content="منحة">
+    <meta name="author" content="{{ $siteName }}">
     <meta name="format-detection" content="telephone=no">
     <title>{{ $pageTitle }}</title>
     <link rel="canonical" href="{{ $pageCanonical }}">
@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
     <meta property="og:locale" content="ar_AR">
     <meta property="og:type" content="{{ $pageType }}">
-    <meta property="og:site_name" content="منحة">
+    <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $pageDescription }}">
     <meta property="og:url" content="{{ $pageCanonical }}">
@@ -47,12 +47,8 @@
 
     <header class="site-header" data-site-header>
         <div class="container header-inner">
-            <a class="brand" href="{{ route('home') }}" aria-label="منحة - الصفحة الرئيسية">
-                <span class="brand-mark" aria-hidden="true">م</span>
-                <span class="brand-text">
-                    <span>منحة</span>
-                    <span class="brand-sub">بوابة الفرص العربية</span>
-                </span>
+            <a class="brand" href="{{ route('home') }}" aria-label="{{ $siteName }} - الصفحة الرئيسية">
+                <x-site-logo />
             </a>
 
             <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="siteNav" aria-label="فتح القائمة">
@@ -65,8 +61,8 @@
                 <a href="{{ route('jobs.index') }}" class="{{ request()->routeIs('jobs.*') ? 'active' : '' }}">وظائف لينكدإن</a>
                 <a href="{{ route('scholarships.index', ['funding_type' => 'full']) }}" class="{{ request('funding_type') === 'full' ? 'active' : '' }}">ممولة بالكامل</a>
                 <a class="btn nav-cta" href="{{ route('scholarships.index', ['open_only' => 1]) }}">
-                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                    تصفح المفتوحة
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    قدّم عبرنا
                 </a>
             </nav>
         </div>
@@ -80,11 +76,10 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a class="brand" href="{{ route('home') }}">
-                        <span class="brand-mark" aria-hidden="true">م</span>
-                        <span>منحة</span>
+                    <a class="brand" href="{{ route('home') }}" aria-label="{{ $siteName }}">
+                        <x-site-logo variant="footer" />
                     </a>
-                    <p>منصة عربية عصرية تجمع أبرز المنح الدراسية ووظائف لينكدإن في مكان واحد، مع تفاصيل واضحة وروابط تقديم رسمية مباشرة.</p>
+                    <p>منصة {{ $siteName }} تجمع المنح الدراسية ووظائف لينكدإن، وتتولى تجهيز ملف التقديم عبر ثلاث باقات واضحة ومتابعة مباشرة مع فريقنا.</p>
                 </div>
 
                 <div class="footer-col">
@@ -109,8 +104,8 @@
             </div>
 
             <div class="footer-bottom">
-                <span>© {{ date('Y') }} منصة منحة. جميع الحقوق محفوظة.</span>
-                <span>يتم التقديم مباشرة عبر الروابط الرسمية للجهات المانحة وأصحاب العمل.</span>
+                <span>© {{ date('Y') }} {{ $siteName }}. جميع الحقوق محفوظة.</span>
+                <span>التقديم على المنح يتم عبر فريق {{ $siteName }} بعد اختيار الباقة المناسبة.</span>
             </div>
         </div>
     </footer>

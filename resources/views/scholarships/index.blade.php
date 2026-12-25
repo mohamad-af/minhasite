@@ -3,11 +3,11 @@
 @php
     $hasFilters = collect(request()->query())->except('page')->filter(fn ($value) => filled($value))->isNotEmpty();
     $pageNumber = (int) request('page', 1);
-    $listTitle = 'كل المنح الدراسية'.($pageNumber > 1 ? ' - صفحة '.$pageNumber : '').' | منحة';
+    $listTitle = 'كل المنح الدراسية'.($pageNumber > 1 ? ' - صفحة '.$pageNumber : '').' | '.$siteName;
 @endphp
 
 @section('title', $listTitle)
-@section('meta_description', 'تصفح المنح الدراسية حسب الدولة والمرحلة الدراسية ونوع التمويل، مع الشروط ورابط التسجيل الرسمي.')
+@section('meta_description', 'تصفح المنح الدراسية حسب الدولة والمرحلة الدراسية ونوع التمويل، ثم قدّم عبر باقات تجهيز الملف.')
 @section('robots', $hasFilters ? 'noindex,follow' : 'index,follow')
 @section('canonical', $hasFilters ? route('scholarships.index') : request()->fullUrl())
 

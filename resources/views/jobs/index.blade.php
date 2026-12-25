@@ -3,7 +3,7 @@
 @php
     $hasFilters = collect(request()->query())->except('page')->filter(fn ($value) => filled($value))->isNotEmpty();
     $pageNumber = (int) request('page', 1);
-    $listTitle = 'وظائف لينكدإن'.($pageNumber > 1 ? ' - صفحة '.$pageNumber : '').' | منحة';
+    $listTitle = 'وظائف لينكدإن'.($pageNumber > 1 ? ' - صفحة '.$pageNumber : '').' | '.$siteName;
 @endphp
 
 @section('title', $listTitle)

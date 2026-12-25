@@ -97,6 +97,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    const applyForm = document.querySelector('[data-apply-form]');
+    if (applyForm) {
+        const methodInput = applyForm.querySelector('[data-contact-method]');
+        const packageCards = applyForm.querySelectorAll('.package-card');
+
+        const syncSelectedPackage = () => {
+            packageCards.forEach((card) => {
+                const input = card.querySelector('input[name="package"]');
+                card.classList.toggle('is-selected', Boolean(input?.checked));
+            });
+        };
+
+        packageCards.forEach((card) => {
+            card.addEventListener('change', syncSelectedPackage);
+        });
+        syncSelectedPackage();
+
+        applyForm.querySelector('[data-submit-form]')?.addEventListener('click', () => {
+            if (methodInput) methodInput.value = 'form';
+        });
+
+        applyForm.querySelector('[data-submit-whatsapp]')?.addEventListener('click', () => {
+            if (methodInput) methodInput.value = 'whatsapp';
+        });
+    }
+
     document.querySelectorAll('[data-copy-link]').forEach((button) => {
         button.addEventListener('click', async () => {
             const url = button.getAttribute('data-copy-link') || window.location.href;

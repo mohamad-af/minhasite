@@ -77,7 +77,7 @@
                                         {{ $job->is_published ? 'منشورة' : 'مسودة' }}
                                     </span>
                                     @if ($job->is_featured)
-                                        <span class="badge badge-coral">مميزة</span>
+                                        <span class="badge badge-brand">مميزة</span>
                                     @endif
                                 </div>
                             </td>

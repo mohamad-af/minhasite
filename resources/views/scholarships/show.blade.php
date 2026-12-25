@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $scholarship->title.' | منحة')
+@section('title', $scholarship->title.' | '.$siteName)
 @section('meta_description', $scholarship->seoDescription())
 @section('canonical', route('scholarships.show', $scholarship))
 @section('og_image', $scholarship->coverUrl(1200))
@@ -135,9 +135,9 @@
                     </div>
                 </div>
 
-                <a class="btn btn-primary btn-block" href="{{ $scholarship->registration_url }}" target="_blank" rel="noopener noreferrer">
-                    <span>{{ $scholarship->isOpen() ? 'الانتقال إلى رابط التسجيل الرسمي' : 'عرض الصفحة الرسمية للمنحة' }}</span>
-                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+                <a class="btn btn-primary btn-block" href="{{ route('scholarships.apply', $scholarship) }}">
+                    <span>{{ $scholarship->isOpen() ? 'قدّم عبر '.$siteName : 'اطلب تجهيز الملف عبر '.$siteName }}</span>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
                 </a>
             </div>
         </div>
@@ -194,8 +194,8 @@
             </div>
 
             <aside class="detail-card apply-box">
-                <h2>ملخص التقديم</h2>
-                <p>قدّم مباشرة عبر الرابط الرسمي للمنحة بعد التحقق من استيفاء جميع الشروط.</p>
+                <h2>التقديم عبر {{ $siteName }}</h2>
+                <p>اختر إحدى الباقات الثلاث، ثم راسلنا على واتساب أو أرسل اسمك وبريدك ورقم هاتفك لنتابع طلبك.</p>
 
                 <div class="apply-summary">
                     <div class="apply-summary-row">
@@ -219,8 +219,11 @@
                 </div>
 
                 <div class="apply-actions">
-                    <a class="btn btn-primary btn-block" href="{{ $scholarship->registration_url }}" target="_blank" rel="noopener noreferrer">
-                        {{ $scholarship->isOpen() ? 'سجّل الآن عبر الموقع الرسمي' : 'فتح الصفحة الرسمية' }}
+                    <a class="btn btn-primary btn-block" href="{{ route('scholarships.apply', $scholarship) }}">
+                        {{ $scholarship->isOpen() ? 'اختر الباقة وقدّم الآن' : 'اطلب تجهيز الملف' }}
+                    </a>
+                    <a class="btn btn-subtle btn-block" href="{{ $scholarship->registration_url }}" target="_blank" rel="noopener noreferrer">
+                        المصدر الرسمي للمنحة
                     </a>
                     <button class="btn btn-subtle btn-block" type="button" data-copy-link="{{ url()->current() }}">
                         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -257,8 +260,8 @@
             <span>{{ $scholarship->isOpen() ? $scholarship->deadlineStatusLabel() : 'انتهى التقديم' }}</span>
             <strong>{{ $scholarship->fundingLabel() }} · {{ $scholarship->country }}</strong>
         </div>
-        <a class="btn btn-primary btn-small" href="{{ $scholarship->registration_url }}" target="_blank" rel="noopener noreferrer">
-            {{ $scholarship->isOpen() ? 'سجّل الآن' : 'الرابط الرسمي' }}
+        <a class="btn btn-primary btn-small" href="{{ route('scholarships.apply', $scholarship) }}">
+            {{ $scholarship->isOpen() ? 'قدّم عبرنا' : 'جهّز ملفك' }}
         </a>
     </div>
 @endsection

@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasCoverImage;
+use Database\Factories\ScholarshipFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 #[Fillable([
@@ -29,9 +31,10 @@ use Illuminate\Support\Str;
 ])]
 class Scholarship extends Model
 {
-    /** @use HasFactory<\Database\Factories\ScholarshipFactory> */
-    use HasFactory;
     use HasCoverImage;
+
+    /** @use HasFactory<ScholarshipFactory> */
+    use HasFactory;
 
     public const CARD_COLUMNS = [
         'id',
@@ -93,6 +96,11 @@ class Scholarship extends Model
             $builder->whereNull('deadline')
                 ->orWhereDate('deadline', '>=', now()->toDateString());
         });
+    }
+
+    public function applications(): HasMany
+    {
+        return $this->hasMany(ScholarshipApplication::class);
     }
 
     public function conditionsList(): array
@@ -165,7 +173,7 @@ class Scholarship extends Model
     {
         $text = $this->excerpt ?: strip_tags((string) $this->description);
 
-        return \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', $text) ?: $this->title), 155);
+        return Str::limit(trim(preg_replace('/\s+/', ' ', $text) ?: $this->title), 155);
     }
 
     public static function uniqueSlug(string $title, ?int $ignoreId = null): string

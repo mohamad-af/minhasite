@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0b1222">
+    <meta name="theme-color" content="#111d2e">
     <meta name="robots" content="noindex,nofollow">
-    <title>@yield('title', 'لوحة التحكم') | منحة</title>
+    <title>@yield('title', 'لوحة التحكم') | {{ $siteName }}</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     @include('partials.fonts')
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ $assetVersion ?? '1' }}">
@@ -14,11 +14,7 @@
     <div class="admin-shell">
         <div class="admin-top">
             <a class="brand" href="{{ route('admin.dashboard') }}">
-                <span class="brand-mark" aria-hidden="true">م</span>
-                <span class="brand-text">
-                    <span>منحة</span>
-                    <span class="brand-sub">لوحة الإدارة</span>
-                </span>
+                <x-site-logo variant="admin" />
             </a>
             <button class="menu-btn" type="button" data-admin-menu aria-expanded="false" aria-controls="adminSidebar" aria-label="فتح القائمة">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
@@ -27,34 +23,34 @@
 
         <aside class="sidebar" id="adminSidebar" data-admin-sidebar>
             <a class="brand sidebar-brand" href="{{ route('admin.dashboard') }}">
-                <span class="brand-mark" aria-hidden="true">م</span>
-                <span class="brand-text">
-                    <span>منحة</span>
-                    <span class="brand-sub">لوحة الإدارة</span>
-                </span>
+                <x-site-logo variant="admin" />
             </a>
 
             <nav aria-label="قائمة لوحة التحكم">
-                <span class="sidebar-section-label">الإدارة</span>
+                <span class="sidebar-section-label">نظرة عامة</span>
                 <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
                     لوحة التحكم
                 </a>
-                <a href="{{ route('admin.scholarships.index') }}" class="{{ request()->routeIs('admin.scholarships.index', 'admin.scholarships.edit') ? 'active' : '' }}">
+
+                <span class="sidebar-section-label">المحتوى</span>
+                <a href="{{ route('admin.scholarships.index') }}" class="{{ request()->routeIs('admin.scholarships.*') ? 'active' : '' }}">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    إدارة المنح
+                    المنح الدراسية
                 </a>
-                <a href="{{ route('admin.scholarships.create') }}" class="{{ request()->routeIs('admin.scholarships.create') ? 'active' : '' }}">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
-                    إضافة منحة جديدة
-                </a>
-                <a href="{{ route('admin.jobs.index') }}" class="{{ request()->routeIs('admin.jobs.index', 'admin.jobs.edit') ? 'active' : '' }}">
+                <a href="{{ route('admin.jobs.index') }}" class="{{ request()->routeIs('admin.jobs.*') ? 'active' : '' }}">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
                     وظائف لينكدإن
                 </a>
-                <a href="{{ route('admin.jobs.create') }}" class="{{ request()->routeIs('admin.jobs.create') ? 'active' : '' }}">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
-                    إضافة وظيفة
+
+                <span class="sidebar-section-label">الطلبات والباقات</span>
+                <a href="{{ route('admin.applications.index') }}" class="{{ request()->routeIs('admin.applications.*') ? 'active' : '' }}">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    طلبات التقديم
+                </a>
+                <a href="{{ route('admin.packages.index') }}" class="{{ request()->routeIs('admin.packages.*') ? 'active' : '' }}">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>
+                    إدارة الباقات
                 </a>
 
                 <span class="sidebar-section-label">الموقع العام</span>

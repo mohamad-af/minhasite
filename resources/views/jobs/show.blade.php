@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $job->title.' | وظائف لينكدإن | منحة')
+@section('title', $job->title.' | وظائف لينكدإن | '.$siteName)
 @section('meta_description', $job->seoDescription())
 @section('canonical', route('jobs.show', $job))
 @section('og_image', $job->coverUrl(1200))
@@ -29,7 +29,7 @@
         'url' => route('jobs.show', $job),
         'identifier' => [
             '@type' => 'PropertyValue',
-            'name' => 'منحة',
+            'name' => $siteName,
             'value' => $job->slug,
         ],
     ];

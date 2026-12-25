@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'الصفحة غير موجودة | منحة')
-@section('meta_description', 'الصفحة المطلوبة غير موجودة على منصة منحة.')
+@section('title', 'الصفحة غير موجودة | '.$siteName)
+@section('meta_description', 'الصفحة المطلوبة غير موجودة على منصة '.$siteName.'.')
 @section('robots', 'noindex,follow')
 
 @section('content')

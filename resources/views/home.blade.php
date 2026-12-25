@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'منحة | منح دراسية ووظائف لينكدإن')
-@section('meta_description', 'اعثر على المنح الدراسية ووظائف لينكدإن في مكان واحد، مع الشروط والمواعيد وروابط التقديم الرسمية.')
+@section('title', $siteName.' | منح دراسية ووظائف لينكدإن')
+@section('meta_description', 'اعثر على المنح الدراسية ووظائف لينكدإن في مكان واحد، وقدّم على المنح عبر باقات تجهيز الملف من فريق '.$siteName.'.')
 @section('canonical', route('home'))
 @include('partials.website-schema')
 
@@ -13,8 +13,8 @@
                     <span class="eyebrow-pulse" aria-hidden="true"></span>
                     منح دراسية ووظائف محدثة باستمرار
                 </span>
-                <h1>بوابتك الأذكى إلى <span class="text-gradient">المنح الدراسية</span> ووظائف المستقبل</h1>
-                <p class="hero-lead">استكشف أفضل المنح الدراسية حول العالم وفرص العمل المختارة على لينكدإن، مع شروط واضحة ومواعيد نهائية وروابط تقديم رسمية مباشرة.</p>
+                <h1>بوابتك الأذكى إلى <span class="text-accent">المنح الدراسية</span> ووظائف المستقبل</h1>
+                <p class="hero-lead">استكشف أفضل المنح الدراسية حول العالم وفرص العمل المختارة على لينكدإن، ثم قدّم عبر {{ $siteName }} مع باقات تجهيز الملف والشهادات.</p>
 
                 <div class="search-shell">
                     <div class="search-tabs" role="tablist" aria-label="اختر نوع البحث">
@@ -88,12 +88,12 @@
                         </span>
                         <span>
                             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                            تقديم مباشر بدون وسطاء
+                            تقديم عبر فريق {{ $siteName }}
                         </span>
                     </div>
                 </a>
 
-                <a class="bento-tile bento-stat-link indigo" href="{{ route('scholarships.index', ['funding_type' => 'full']) }}">
+                <a class="bento-tile" href="{{ route('scholarships.index', ['funding_type' => 'full']) }}">
                     <span class="bento-icon">
                         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
                     </span>
@@ -103,8 +103,8 @@
                     </div>
                 </a>
 
-                <a class="bento-tile bento-stat-link coral" href="{{ route('scholarships.index') }}">
-                    <span class="bento-icon coral">
+                <a class="bento-tile" href="{{ route('scholarships.index') }}">
+                    <span class="bento-icon">
                         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
                     </span>
                     <div>
@@ -160,9 +160,9 @@
         <div class="container">
             <div class="section-head">
                 <div>
-                    <span class="section-kicker coral">طريقة الاستخدام</span>
+                    <span class="section-kicker">طريقة الاستخدام</span>
                     <h2>ثلاث خطوات نحو فرصتك القادمة</h2>
-                    <p>كل ما تحتاجه مرتب بوضوح من لحظة البحث حتى إرسال طلبك الرسمي.</p>
+                    <p>كل ما تحتاجه مرتب بوضوح من لحظة البحث حتى اختيار الباقة والتواصل معنا.</p>
                 </div>
             </div>
             <div class="steps-grid">
@@ -178,7 +178,7 @@
                 </article>
                 <article class="step-card">
                     <div class="step-top">
-                        <span class="step-icon coral">
+                        <span class="step-icon">
                             <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                         </span>
                         <span class="step-num">02</span>
@@ -193,11 +193,26 @@
                         </span>
                         <span class="step-num">03</span>
                     </div>
-                    <h3>قدّم مباشرة من المصدر</h3>
-                    <p>انتقل فوراً إلى البوابة الرسمية للمنحة أو صفحة الوظيفة على لينكدإن بأمان.</p>
+                    <h3>قدّم عبر فريقنا</h3>
+                    <p>للمنح اختر باقة التجهيز وراسلنا، وللوظائف انتقل إلى صفحة لينكدإن بأمان.</p>
                 </article>
             </div>
         </div>
+    </section>
+
+    <section class="container section" id="packages">
+        <div class="section-head">
+            <div>
+                <span class="section-kicker">باقات التقديم</span>
+                <h2>ثلاث باقات لتجهيز ملف المنحة</h2>
+                <p>التقديم على المنح يتم عبر فريق {{ $siteName }}. اختر الباقة ثم تواصل معنا عبر واتساب أو نموذج البيانات.</p>
+            </div>
+            <a class="btn btn-ghost btn-small" href="{{ route('scholarships.index', ['open_only' => 1]) }}">
+                اختر منحة وابدأ
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            </a>
+        </div>
+        @include('partials.package-cards')
     </section>
 
     <section class="container section">
@@ -271,8 +286,8 @@
     <section class="container section">
         <div class="cta-banner">
             <div>
-                <h2>جاهز للخطوة التالية في مسيرتك؟</h2>
-                <p>استخدم أدوات التصفية المتقدمة للوصول بسرعة إلى المنحة الدراسية أو الوظيفة التي تطابق أهدافك ومؤهلاتك.</p>
+                <h2>جاهز للتقديم على منحتك؟</h2>
+                <p>اختر المنحة المناسبة، ثم حدّد الباقة وسيتولى فريق {{ $siteName }} تجهيز الملف ومتابعة طلبك.</p>
             </div>
             <div class="cta-actions">
                 <a class="btn btn-accent" href="{{ route('scholarships.index') }}">

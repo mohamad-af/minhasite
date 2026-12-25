@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0b1222">
+    <meta name="theme-color" content="#111d2e">
     <meta name="robots" content="noindex,nofollow">
-    <title>دخول لوحة التحكم | منحة</title>
+    <title>دخول لوحة التحكم | {{ $siteName }}</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     @include('partials.fonts')
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ $assetVersion ?? '1' }}">
@@ -15,10 +15,10 @@
         <form class="login-card" method="post" action="{{ route('admin.login.submit') }}">
             @csrf
             <div class="login-brand">
-                <span class="brand-mark" aria-hidden="true">م</span>
+                <x-site-logo variant="admin-login" />
                 <div>
-                    <h1>لوحة تحكم منحة</h1>
-                    <span class="hint">إدارة المنح الدراسية والشروط</span>
+                    <h1>لوحة تحكم {{ $siteName }}</h1>
+                    <span class="hint">إدارة المنح وطلبات التقديم</span>
                 </div>
             </div>
             <p>سجّل الدخول بحساب المدير لإضافة المنح وتحديثها وإدارتها.</p>

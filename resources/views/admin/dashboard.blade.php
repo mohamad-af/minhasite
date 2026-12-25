@@ -6,104 +6,169 @@
     <div class="topbar">
         <div>
             <h1>مرحباً، {{ auth()->user()?->name ?: 'المدير' }}</h1>
-            <p>نظرة سريعة على المنح الدراسية ووظائف لينكدإن المنشورة في المنصة.</p>
+            <p>ملخص سريع للمنح والوظائف وطلبات التقديم والباقات في منصة {{ $siteName }}.</p>
         </div>
         <div class="topbar-actions">
             <a class="btn btn-ghost" href="{{ route('home') }}" target="_blank" rel="noopener noreferrer">
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
                 معاينة الموقع
             </a>
-            <a class="btn btn-ghost" href="{{ route('admin.jobs.create') }}">إضافة وظيفة</a>
             <a class="btn btn-primary" href="{{ route('admin.scholarships.create') }}">
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-                إضافة منحة جديدة
+                إضافة منحة
             </a>
         </div>
     </div>
 
-    <div class="stats">
-        <div class="stat">
-            <div class="stat-icon">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <div class="stats" aria-label="الإحصائيات الرئيسية">
+        <a class="stat" href="{{ route('admin.applications.index', ['status' => 'new']) }}">
+            <div class="stat-top">
+                <div class="stat-icon warn">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </div>
+                <span class="badge badge-warn">جديد</span>
             </div>
             <div>
-                <strong>{{ $stats['total'] }}</strong>
-                <span>إجمالي المنح</span>
+                <strong>{{ $stats['applications_new'] }}</strong>
+                <span>طلبات جديدة</span>
+                <small>من أصل {{ $stats['applications'] }} طلب</small>
             </div>
-        </div>
+        </a>
 
-        <div class="stat">
-            <div class="stat-icon ok">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <div>
-                <strong>{{ $stats['published'] }}</strong>
-                <span>منح منشورة</span>
-            </div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon coral">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
-            </div>
-            <div>
-                <strong>{{ $stats['featured'] }}</strong>
-                <span>منح مميزة</span>
-            </div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon warn">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <a class="stat" href="{{ route('admin.scholarships.index') }}">
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <span class="badge badge-brand">{{ $stats['featured'] }} مميزة</span>
             </div>
             <div>
                 <strong>{{ $stats['open'] }}</strong>
                 <span>منح مفتوحة</span>
+                <small>{{ $stats['published'] }} منشورة من {{ $stats['total'] }}</small>
             </div>
-        </div>
-    </div>
+        </a>
 
-    <div class="stats stats-3">
-        <div class="stat">
-            <div class="stat-icon">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-            </div>
-            <div>
-                <strong>{{ $stats['jobs'] }}</strong>
-                <span>إجمالي الوظائف</span>
-            </div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon ok">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <div>
-                <strong>{{ $stats['jobs_published'] }}</strong>
-                <span>وظائف منشورة</span>
-            </div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon warn">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <a class="stat" href="{{ route('admin.jobs.index') }}">
+            <div class="stat-top">
+                <div class="stat-icon ok">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                </div>
+                <span class="badge badge-ok">لينكدإن</span>
             </div>
             <div>
                 <strong>{{ $stats['jobs_open'] }}</strong>
                 <span>وظائف متاحة</span>
+                <small>{{ $stats['jobs_published'] }} منشورة من {{ $stats['jobs'] }}</small>
             </div>
-        </div>
+        </a>
+
+        <a class="stat" href="{{ route('admin.applications.index') }}">
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+            </div>
+            <div>
+                <strong>{{ $stats['applications'] }}</strong>
+                <span>إجمالي الطلبات</span>
+                <small>{{ $stats['draft'] }} منحة مسودة</small>
+            </div>
+        </a>
+    </div>
+
+    <div class="quick-grid" aria-label="إجراءات سريعة">
+        <a class="quick-card" href="{{ route('admin.scholarships.create') }}">
+            <span class="quick-card-icon">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </span>
+            <div>
+                <strong>إضافة منحة</strong>
+                <span>نشر منحة جديدة</span>
+            </div>
+        </a>
+        <a class="quick-card" href="{{ route('admin.jobs.create') }}">
+            <span class="quick-card-icon">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            </span>
+            <div>
+                <strong>إضافة وظيفة</strong>
+                <span>فرصة عبر لينكدإن</span>
+            </div>
+        </a>
+        <a class="quick-card" href="{{ route('admin.applications.index') }}">
+            <span class="quick-card-icon">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </span>
+            <div>
+                <strong>متابعة الطلبات</strong>
+                <span>{{ $stats['applications_new'] }} بانتظار الرد</span>
+            </div>
+        </a>
+        <a class="quick-card" href="{{ route('admin.packages.index') }}">
+            <span class="quick-card-icon">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>
+            </span>
+            <div>
+                <strong>تعديل الباقات</strong>
+                <span>الأسعار والمميزات</span>
+            </div>
+        </a>
     </div>
 
     <div class="panel">
         <div class="panel-head">
             <h2>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                آخر طلبات التقديم
+            </h2>
+            <a class="btn btn-ghost btn-small" href="{{ route('admin.applications.index') }}">عرض الكل</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>المتقدم</th>
+                        <th>المنحة</th>
+                        <th>الباقة</th>
+                        <th>الحالة</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($latestApplications as $application)
+                        <tr>
+                            <td data-label="المتقدم">
+                                <span class="item-title">{{ $application->name }}</span>
+                                <span class="item-sub">{{ $application->phone ?: $application->email ?: $application->contact_method->label() }}</span>
+                            </td>
+                            <td data-label="المنحة">{{ $application->scholarship_title }}</td>
+                            <td data-label="الباقة">{{ $application->package->label() }}</td>
+                            <td data-label="الحالة">
+                                <span class="badge {{ $application->status->badgeClass() }}">{{ $application->status->label() }}</span>
+                            </td>
+                            <td class="actions" data-label="إجراءات">
+                                <a class="btn btn-primary btn-small" href="{{ route('admin.applications.show', $application) }}">متابعة</a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="empty-cell">لا توجد طلبات تقديم بعد.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel panel-spaced">
+        <div class="panel-head">
+            <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                 آخر المنح المضافة
             </h2>
             <a class="btn btn-ghost btn-small" href="{{ route('admin.scholarships.index') }}">عرض الكل</a>
         </div>
-
         <div class="table-wrap">
             <table>
                 <thead>
@@ -137,7 +202,7 @@
                                         {{ $scholarship->is_published ? 'منشورة' : 'مسودة' }}
                                     </span>
                                     @if ($scholarship->is_featured)
-                                        <span class="badge badge-coral">مميزة</span>
+                                        <span class="badge badge-brand">مميزة</span>
                                     @endif
                                 </div>
                             </td>
@@ -153,8 +218,8 @@
                             <td colspan="5" class="empty-cell">لا توجد منح مضافة بعد. ابدأ بإضافة أول منحة الآن.</td>
                         </tr>
                     @endforelse
-            </tbody>
-        </table>
+                </tbody>
+            </table>
         </div>
     </div>
 
@@ -195,7 +260,7 @@
                                         {{ $job->is_published ? 'منشورة' : 'مسودة' }}
                                     </span>
                                     @if ($job->is_featured)
-                                        <span class="badge badge-coral">مميزة</span>
+                                        <span class="badge badge-brand">مميزة</span>
                                     @endif
                                 </div>
                             </td>
